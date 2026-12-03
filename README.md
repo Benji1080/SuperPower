@@ -1,3 +1,7 @@
+
+
+<div dir="rtl">
+
 # SuperPower (`/superpower`)
 
 اسکیل و پلاگین ساخت، ارتقا، فشرده‌سازی و مرحله‌بندی پرامپت برای ChatGPT، APIها، ابزارهای کدنویسی، تولید تصویر و ویدئو، پژوهش و ایجنت‌ها.
@@ -13,14 +17,14 @@
 - **Custom GPT یا ChatGPT Projects:** از دستورالعمل‌های آماده در `presets/custom-gpt.md` یا `presets/chatgpt-projects.md` استفاده کنید.
 - **Plugin / Marketplace محلی:** مخزن را با نام `SuperPower` در کنار فایل marketplace قرار دهید و `marketplace.example.json` را تنظیم کنید.
 
-## ساختار
+## ساختار پروژه
 
 - `skills/superpower/SKILL.md`: هسته، دستور `/superpower`، اصول کیفیت و چرخه فشرده‌سازی
-- `skills/superpower/references/token-optimization.md`: تکنیک‌های کاهش توکن ورودی/خروجی، اقتصاد دوزبانه و چیدمان Prompt Caching
+- `skills/superpower/references/token-optimization.md`: تکنیک‌های کاهش توکن ورودی و خروجی، اقتصاد دوزبانه و چیدمان Prompt Caching
 - `skills/superpower/references/tool-routing.md`: راهنمای سبک‌وزن انتخاب و تطبیق ابزار و سطح اجرا
-- `skills/superpower/references/templates.md`: جدول انتخاب سریع و ۹ قالب ماژولار (از جمله قالب فوق‌فشرده و Prompt Chaining)
+- `skills/superpower/references/templates.md`: جدول انتخاب سریع و ۹ قالب ماژولار، از جمله قالب فوق‌فشرده و Prompt Chaining
 - `skills/superpower/references/patterns.md`: خطاهای رایج، الگوهای هدررفت توکن و روش اصلاح
-- `skills/superpower/references/examples.md`: نمونه‌های واقعی «قبل و بعد»
+- `skills/superpower/references/examples.md`: نمونه‌های واقعی قبل و بعد
 - `presets/`: نسخه‌های آماده برای Custom Instructions، Custom GPT و Projects
 - `evals/prompt-evals.json`: سناریوهای تست رفتاری برای بررسی کیفیت و ایمنی
 - `docs/`: پیش‌نمایش تاریک و راست‌چین با مقایسه تعاملی و ابزارک بررسی پرامپت
@@ -36,4 +40,9 @@
 
 ## مجوز
 
-MIT؛ با حفظ انتساب و شرایط فایل [LICENSE](LICENSE). نسخه پایه: [Nidhin Joseph Nelson / prompt-master](https://github.com/nidhinjs/prompt-master).
+MIT؛ با حفظ انتساب و شرایط فایل [LICENSE](LICENSE).
+
+نسخه پایه: [Nidhin Joseph Nelson / prompt-master](https://github.com/nidhinjs/prompt-master).
+
+</div>
+
