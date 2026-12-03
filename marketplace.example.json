@@ -1,14 +1,14 @@
 {
-  "name": "local-prompt-master",
+  "name": "superpower-local",
   "interface": {
-    "displayName": "Prompt Master (local)"
+    "displayName": "SuperPower Local"
   },
   "plugins": [
     {
       "name": "prompt-master",
       "source": {
         "source": "local",
-        "path": "./plugins/prompt-master"
+        "path": "./SuperPower"
       },
       "policy": {
         "installation": "AVAILABLE",
