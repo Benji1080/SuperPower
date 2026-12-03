@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "prompt-master",
+      "name": "superpower",
       "source": {
         "source": "local",
         "path": "./SuperPower"

@@ -3,31 +3,417 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="راهنمای فارسی Prompt Master">
-  <title>Prompt Master 2.0</title>
+  <meta name="description" content="راهنمای فارسی SuperPower (/superpower) — ساخت، ارتقا و فشرده‌سازی پرامپت با مصرف توکن کمتر">
+  <title>SuperPower · /superpower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <main class="page">
-    <header>
-      <p class="eyebrow">SUPERPOWER · PROMPT ENGINEERING</p>
-      <h1>Prompt Master <span>2.0</span></h1>
-      <p class="lead">ایده خام را به پرامپتی دقیق، متناسب با ابزار مقصد و آماده اجرا تبدیل کن.</p>
-    </header>
-    <section>
-      <h2>چه کاری انجام می‌دهد؟</h2>
-      <p>هدف و محدودیت‌ها را استخراج می‌کند، محیط اجرای هوش مصنوعی را تشخیص می‌دهد، ساختار مناسب را می‌چیند و خروجی را از نظر وضوح، سازگاری و معیار موفقیت بررسی می‌کند.</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">SuperPower</a>
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <a href="#analyzer">تحلیل پرامپت</a>
+        <a href="#examples">نمونه‌های قبل و بعد</a>
+        <a href="#architecture">ساختار پلاگین</a>
+        <a href="#install">نصب /superpower</a>
+      </nav>
+      <a class="top-cta" href="../README.md">مستندات مخزن</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="meta-line">
+        <span>اسکیل و پلاگین ChatGPT</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>دستور اجرا: <span class="mono">/superpower</span></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>نسخه ۲.۱</span>
+      </div>
+      <h1>با <span>/superpower</span> پرامپت دقیق‌تر بساز و توکن کمتر مصرف کن</h1>
+      <p class="lead">
+        پرامپت خام یا طولانی خود را به SuperPower بدهید تا ابزار مقصد را تشخیص دهد، حشو ورودی را حذف کند،
+        پرگویی خروجی مدل را مهار کند و در صورت نیاز کارهای سنگین را به مراحل امن بشکند.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#analyzer">بررسی سریع پرامپت</a>
+        <a class="btn-secondary" href="#install">نصب در ChatGPT</a>
+      </div>
     </section>
-    <section>
-      <h2>ویژگی‌ها</h2>
-      <ul>
-        <li>پشتیبانی از چت، API، ابزارهای کدنویسی و ایجنت‌ها</li>
-        <li>پرامپت‌های تصویر، ویدئو، صدا، پژوهش و اتوماسیون</li>
-        <li>پرسیدن سؤال فقط در صورت نیاز واقعی</li>
-        <li>پرهیز از حدس‌زدن مدل‌ها، پارامترها و قابلیت‌ها</li>
-      </ul>
+
+    <section id="optimization" class="section">
+      <div class="section-header">
+        <h2>۰۱. بهینه‌سازی هم‌زمان کیفیت و توکن</h2>
+        <p>تمرکز فقط روی کوتاه‌کردن جمله نیست؛ مهار خروجی مدل و چیدمان کش‌پذیر بیشترین صرفه‌جویی را ایجاد می‌کند.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>مهار پرگویی خروجی</h3>
+          <p>افزودن قیدهای دقیق مثل حذف مقدمه و جمع‌بندی، سقف بولت، خروجی JSON خالص یا نمایش تغییرات کد (Delta-only).</p>
+        </article>
+        <article class="panel">
+          <h3>فشرده‌سازی و چیدمان کش</h3>
+          <p>حذف القاب تزیینی، ادغام قیدهای منفی تکراری و قراردادن قواعد ثابت پیش از داده متغیر برای بهره‌برداری از Prompt Caching.</p>
+        </article>
+        <article class="panel">
+          <h3>مرحله‌بندی کارهای سنگین</h3>
+          <p>برای پروژه‌های چندمرحله‌ای، کار به زنجیره ۲ یا ۳ پرامپت کوچک (Prompt Chaining) با خروجی فشرده تقسیم می‌شود.</p>
+        </article>
+      </div>
     </section>
-    <footer>نسخه ۲٫۰ · مجوز MIT · <a href="../README.md">مخزن و راهنما</a></footer>
+
+    <section id="analyzer" class="section">
+      <div class="section-header">
+        <h2>۰۲. ابزارک بررسی و فشرده‌سازی اولیه پرامپت</h2>
+        <p>پرامپت خود را اینجا بگذارید تا بدون ارسال به سرور، عبارت‌های پرحشو و قیدهای مفقود شناسایی شوند و نسخه فشرده برای استفاده در ChatGPT یا <span class="mono">/superpower</span> ساخته شود.</p>
+      </div>
+
+      <div class="analyzer-grid">
+        <div class="panel">
+          <div class="analyzer-controls">
+            <label for="surface-select">محیط مقصد:</label>
+            <select id="surface-select" class="select-input">
+              <option value="chat">ChatGPT (عمومی)</option>
+              <option value="api">API / خروجی ساختاریافته</option>
+              <option value="coding">کدنویسی / ایجنت</option>
+            </select>
+          </div>
+          <textarea
+            id="prompt-input"
+            class="prompt-textarea"
+            placeholder="مثال: سلام، تو یک متخصص حرفه‌ای با ۲۰ سال سابقه هستی. لطفاً قدم به قدم فکر کن و این متن را خلاصه کن و همه چیز را کامل توضیح بده..."
+          ></textarea>
+          <div class="stats-row">
+            <span>کاراکتر: <strong id="stat-chars">0</strong></span>
+            <span>کلمه: <strong id="stat-words">0</strong></span>
+            <span>هشدارهای بهینه‌سازی: <strong id="stat-issues">0</strong></span>
+          </div>
+          <ul id="findings-list" class="findings-list"></ul>
+          <div class="analyzer-actions">
+            <button id="load-sample" class="btn-secondary" type="button">قراردادن نمونه پرحجم</button>
+            <button id="clear-input" class="btn-secondary" type="button">پاک کردن</button>
+          </div>
+        </div>
+
+        <div class="compare-card optimized">
+          <div class="compare-head">
+            <span class="compare-label">پیش‌نویس فشرده و کنترل‌شده</span>
+            <button id="copy-linted" class="copy-btn" type="button">کپی نسخه فشرده</button>
+          </div>
+          <pre id="linted-output" class="code-block"></pre>
+          <p class="compare-note">برای بازنویسی هوشمند کامل، متن خود را با پیشوند <span class="mono">/superpower</span> در ChatGPT اجرا کنید.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="section">
+      <div class="section-header">
+        <h2>۰۳. مقایسه نمونه‌های قبل و بعد</h2>
+        <p>تفاوت پرامپت خام و خروجی استاندارد <span class="mono">/superpower</span> در سه سناریوی رایج:</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="نمونه‌های بهینه‌سازی پرامپت">
+        <button class="tab-btn" type="button" role="tab" aria-selected="true" data-example="persian">خلاصه‌سازی فارسی (ChatGPT)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-example="api">استخراج داده API (دوزبانه)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-example="coding">رفع باگ (کدنویسی)</button>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card raw">
+          <div class="compare-head">
+            <span class="compare-label">پرامپت خام (مبهم و پرمصرف)</span>
+          </div>
+          <pre id="raw-prompt" class="code-block"></pre>
+          <p id="raw-note" class="compare-note"></p>
+        </div>
+
+        <div class="compare-card optimized">
+          <div class="compare-head">
+            <span class="compare-label">پرامپت بهینه‌شده با /superpower</span>
+            <button id="copy-optimized" class="copy-btn" type="button">کپی پرامپت</button>
+          </div>
+          <pre id="opt-prompt" class="code-block"></pre>
+          <p id="opt-note" class="compare-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="section-header">
+        <h2>۰۴. ساختار فایل‌های پلاگین</h2>
+        <p>هر مرجع تنها زمانی بارگذاری می‌شود که موضوع مرتبط باشد تا خود پلاگین حداقل حافظه متنی را مصرف کند.</p>
+      </div>
+
+      <table class="file-table">
+        <thead>
+          <tr>
+            <th>مسیر فایل</th>
+            <th>نقش در چرخه بهینه‌سازی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono">skills/superpower/SKILL.md</span></td>
+            <td>هسته دستور <span class="mono">/superpower</span>، اصول کیفیت، امنیت و فشرده‌سازی</td>
+          </tr>
+          <tr>
+            <td><span class="mono">references/token-optimization.md</span></td>
+            <td>قواعد کاهش توکن ورودی/خروجی، اقتصاد دوزبانه و ترتیب Prompt Caching</td>
+          </tr>
+          <tr>
+            <td><span class="mono">references/templates.md</span></td>
+            <td>۹ قالب ماژولار شامل قالب فوق‌فشرده و زنجیره‌سازی (Prompt Chaining)</td>
+          </tr>
+          <tr>
+            <td><span class="mono">presets/</span></td>
+            <td>نسخه‌های آماده برای Custom Instructions، Custom GPT و Projects</td>
+          </tr>
+          <tr>
+            <td><span class="mono">evals/prompt-evals.json</span></td>
+            <td>۸ سناریوی ارزیابی برای سنجش پایداری کیفیت و ایمنی</td>
+          </tr>
+          <tr>
+            <td><span class="mono">scripts/validate.py</span></td>
+            <td>اعتبارسنجی فایل‌ها، بودجه حجم اسکیل، محدودیت ۱۵۰۰ کاراکتر و دارایی‌های وب</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="install" class="section">
+      <div class="section-header">
+        <h2>۰۵. نصب سریع و استفاده با /superpower</h2>
+        <p>هم می‌توانید پوشه Skill را بارگذاری کنید و هم متن آماده Custom Instructions زیر را مستقیم در تنظیمات ChatGPT بگذارید.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>روش اول: ChatGPT Custom Instructions (فوری)</h3>
+          <p>متن زیر را در <strong>Personalization → Custom Instructions</strong> قرار دهید و در هر چت با <span class="mono">/superpower</span> شروع کنید:</p>
+          <div class="preset-box">
+            <div class="compare-head">
+              <span class="compare-label">زیر ۱۵۰۰ کاراکتر</span>
+              <button id="copy-ci" class="copy-btn" type="button">کپی دستورالعمل</button>
+            </div>
+            <pre id="ci-preset" class="code-block ltr">When I type /superpower or ask you to write, upgrade, or compress a prompt:
+1. Preserve my exact intent, code identifiers, paths, and safety limits.
+2. Identify the target surface (ChatGPT, API, coding agent, image/video, research) and omit unsupported flags or guessed model IDs.
+3. Maximize reliability while minimizing total tokens (input + output):
+   - Strip filler, decorative personas, and duplicate rules.
+   - Convert verbose prose into compact Key: Value or bullet constraints.
+   - Add explicit output caps (e.g., no intro/outro, max bullets, JSON-only, or diff/modified-code-only for coding tasks).
+   - For API prompts, place static rules/schemas first and dynamic input last.
+   - If I ask for max token savings on technical/API work, write instructions in compact English with "Output language: Persian."
+4. Ask one short question ONLY if a missing detail breaks usability; otherwise infer safe defaults.
+5. Output one ready-to-paste prompt block plus a 1-line summary of the main clarity and token improvement.</pre>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>روش دوم: بارگذاری Skill یا Marketplace محلی</h3>
+          <ul class="clean-list">
+            <li><strong>Skill کامل:</strong> پوشه <span class="mono">skills/superpower</span> را در ابزار سازگار بارگذاری کنید و با <span class="mono">/superpower</span> فراخوانی نمایید.</li>
+            <li><strong>Custom GPT / Projects:</strong> از فایل‌های <span class="mono">presets/custom-gpt.md</span> و <span class="mono">presets/chatgpt-projects.md</span> استفاده کنید.</li>
+            <li><strong>Marketplace محلی:</strong> مخزن را در کنار فایل marketplace قرار دهید و <span class="mono">marketplace.example.json</span> (<span class="mono">"name": "superpower"</span>) را تنظیم کنید.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="container footer">
+    <div class="footer-inner">
+      <span>SuperPower 2.1 · دستور /superpower · مجوز MIT</span>
+      <div class="footer-links">
+        <a href="../README.md">راهنمای فارسی</a>
+        <a href="../README.en.md">English README</a>
+        <a href="../CHANGELOG.md">تغییرات نسخه</a>
+        <a href="../LICENSE">مجوز MIT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const EXAMPLES = {
+      persian: {
+        raw: "سلام من یه متن طولانی دارم می‌خوام خلاصه کنی خیلی خوب و حرفه‌ای باشه و نکته‌های مهمش رو بگی و حواست باشه چیزی از قلم نیفته و مرتب باشه.",
+        rawNote: "مشکل: صفت‌های مبهم، نبود قالب خروجی و آزاد گذاشتن مدل برای تولید متن طولانی و پرمقدمه.",
+        opt: "متن زیر را با تمرکز بر تصمیم‌ها، اعداد کلیدی و اقدام‌های لازم خلاصه کن.\nساختار خروجی:\n- ایده اصلی: ۱ جمله\n- نکات کلیدی: حداکثر ۵ بولت کوتاه (هر بولت حداکثر ۱۵ کلمه)\n- اقدام‌های بعدی: در صورت وجود، فهرست موردی\nقیدها: بدون مقدمه و جمع‌بندی اضافی؛ فقط بر اساس متن داده‌شده بنویس و موردی اضافه نکن.\n[متن را اینجا قرار دهید]",
+        optNote: "بهبود: سقف خروجی دقیق، حذف مقدمه و نتیجه‌گیری اضافی و جلوگیری از حدس‌زدن اطلاعات.",
+        ltr: false
+      },
+      api: {
+        raw: "تو یک دستیار هوشمند بسیار دقیق و حرفه‌ای هستی که باید فاکتورهای فارسی زیر را بخوانی و اطلاعاتش رو در بیاری و به من JSON بدی و هیچ توضیح اضافه ننویسی و اگر مبلغی نبود null بذاری و تاریخ هم میلادی باشه.",
+        rawNote: "مشکل: پرسونای غیرضروری، ناهماهنگی ساختار اسکیما و مصرف بالای توکن فارسی در فراخوانی‌های مکرر API.",
+        opt: "Extract invoice fields into valid JSON only (no markdown or prose).\nSchema: {\"vendor\": string|null, \"date_iso\": \"YYYY-MM-DD\"|null, \"total\": number|null, \"currency\": string|null}\nRules:\n- Convert Persian/Jalali dates to ISO YYYY-MM-DD.\n- Use null for missing or illegible fields; never guess.\nInput:\n[INVOICE_TEXT]",
+        optNote: "بهبود: پیشوند ثابت در ابتدا برای Prompt Caching، ساختار انگلیسی کم‌توکن و قید خروجی JSON خالص.",
+        ltr: true
+      },
+      coding: {
+        raw: "توی پروژه من یه باگ هست وقتی کاربر لاگین می‌کنه ریدایرکت نمیشه، کد رو درست کن و همه فایل‌ها رو برام بفرست و کامل توضیح بده.",
+        rawNote: "مشکل: درخواست ارسال همه فایل‌ها و توضیح کامل باعث انفجار مصرف توکن خروجی و خطر تغییر بخش‌های بی‌ربط می‌شود.",
+        opt: "Goal: Fix the post-login redirect failure without altering unrelated auth flows.\nWorkflow:\n1. Inspect the login handler, session/token state, and router redirect logic first.\n2. Apply the minimal root-cause fix preserving existing conventions.\nConstraints: No new dependencies or unrelated refactors. Ask before changing auth schemas or env config.\nAcceptance: Verify the redirect path and run relevant existing tests/lint.\nOutput: Root cause (max 2 lines), changed files, modified code/diff only, and actual check results.",
+        optNote: "بهبود: خروجی تغییری (Delta-only)، مرز امنیتی واضح و گزارش واقعی تست‌ها به جای چاپ کل فایل‌ها.",
+        ltr: true
+      }
+    };
+
+    const rawEl = document.getElementById("raw-prompt");
+    const rawNoteEl = document.getElementById("raw-note");
+    const optEl = document.getElementById("opt-prompt");
+    const optNoteEl = document.getElementById("opt-note");
+    const copyBtn = document.getElementById("copy-optimized");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    let activeKey = "persian";
+
+    function renderExample(key) {
+      const item = EXAMPLES[key];
+      if (!item) return;
+      activeKey = key;
+      rawEl.textContent = item.raw;
+      rawNoteEl.textContent = item.rawNote;
+      optEl.textContent = item.opt;
+      optNoteEl.textContent = item.optNote;
+      optEl.classList.toggle("ltr", Boolean(item.ltr));
+
+      tabBtns.forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.example === key ? "true" : "false");
+      });
+      copyBtn.textContent = "کپی پرامپت";
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => renderExample(btn.dataset.example));
+    });
+
+    async function copyText(button, text, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "کپی شد";
+        setTimeout(() => {
+          button.textContent = defaultLabel;
+        }, 1600);
+      } catch {
+        button.textContent = "انتخاب و کپی دستی";
+      }
+    }
+
+    copyBtn.addEventListener("click", () => {
+      copyText(copyBtn, EXAMPLES[activeKey].opt, "کپی پرامپت");
+    });
+
+    const ciBtn = document.getElementById("copy-ci");
+    const ciPreset = document.getElementById("ci-preset");
+    ciBtn.addEventListener("click", () => {
+      copyText(ciBtn, ciPreset.textContent.trim(), "کپی دستورالعمل");
+    });
+
+    renderExample("persian");
+
+    // Client-side Prompt Analyzer / Linter
+    const inputEl = document.getElementById("prompt-input");
+    const surfaceEl = document.getElementById("surface-select");
+    const charsEl = document.getElementById("stat-chars");
+    const wordsEl = document.getElementById("stat-words");
+    const issuesEl = document.getElementById("stat-issues");
+    const findingsEl = document.getElementById("findings-list");
+    const lintedOutEl = document.getElementById("linted-output");
+    const copyLintedBtn = document.getElementById("copy-linted");
+    const loadSampleBtn = document.getElementById("load-sample");
+    const clearBtn = document.getElementById("clear-input");
+
+    const FILLER_PATTERNS = [
+      { re: /^(سلام|درود|خسته نباشی|وقت بخیر)[،!.\s]*/gi, label: "احوال‌پرسی ابتدایی بدون اثر روی خروجی" },
+      { re: /\b(please|kindly|as a world[- ]class|with \d+ years of experience|think step by step|very carefully)\b/gi, label: "عبارت‌های پرحشو یا درخواست استدلال پنهان" },
+      { re: /(تو یک .*?(متخصص|حرفه‌ای|نابغه).*?هستی[،.\s]*|با \d+ سال سابقه[،.\s]*|خیلی خوب و حرفه‌ای|به بهترین شکل ممکن|قدم به قدم فکر کن[،.\s]*|لطفاً)/gi, label: "پرسونای تزیینی، صفت مبهم یا دستور پرحشو" }
+    ];
+
+    function analyzePrompt() {
+      const raw = inputEl.value.trim();
+      const surface = surfaceEl.value;
+      const words = raw ? raw.split(/\s+/).filter(Boolean).length : 0;
+      charsEl.textContent = String(raw.length);
+      wordsEl.textContent = String(words);
+
+      if (!raw) {
+        issuesEl.textContent = "0";
+        findingsEl.className = "findings-list clean";
+        findingsEl.innerHTML = "<li>متنی وارد کنید تا خطاهای ساختار و نقاط هدررفت توکن مشخص شوند.</li>";
+        lintedOutEl.textContent = "/superpower [پرامپت یا ایده خام شما اینجا قرار می‌گیرد]";
+        return;
+      }
+
+      const findings = [];
+      let cleaned = raw;
+
+      FILLER_PATTERNS.forEach(({ re, label }) => {
+        if (re.test(cleaned)) {
+          findings.push(label);
+          cleaned = cleaned.replace(re, " ");
+        }
+        re.lastIndex = 0;
+      });
+
+      cleaned = cleaned.replace(/\s{2,}/g, " ").trim();
+
+      const hasOutputCap = /(حداکثر|بدون مقدمه|فقط|کوتاه|بولت|json|max|concise|only|no preamble|bullet)/i.test(cleaned);
+      if (!hasOutputCap) {
+        findings.push("نبود سقف خروجی یا قید حذف مقدمه (عامل اصلی مصرف بالای توکن خروجی)");
+      }
+
+      if (surface === "api" && !/(json|schema|فیلد|ساختار)/i.test(cleaned)) {
+        findings.push("در سطح API باید قرارداد خروجی (مثلاً JSON Schema) صریح باشد.");
+      }
+
+      if (surface === "coding" && !/(diff|تغییر|تست|فایل|check|test)/i.test(cleaned)) {
+        findings.push("برای کدنویسی قید خروجی تغییری (Delta-only) و بررسی تست اضافه نشده است.");
+      }
+
+      issuesEl.textContent = String(findings.length);
+      if (findings.length === 0) {
+        findingsEl.className = "findings-list clean";
+        findingsEl.innerHTML = "<li>ساختار پایه مناسب است؛ برای بهینه‌سازی دقیق‌تر با /superpower اجرا کنید.</li>";
+      } else {
+        findingsEl.className = "findings-list";
+        findingsEl.innerHTML = findings.map((f) => `<li>${f}</li>`).join("");
+      }
+
+      const extras = [];
+      if (surface === "chat") {
+        if (!hasOutputCap) {
+          extras.push("خروجی: مختصر، ساختاریافته و بدون مقدمه یا جمع‌بندی اضافی.");
+        }
+      } else if (surface === "api") {
+        extras.push("Output: Return valid JSON matching the schema only; no markdown prose. Use null for missing fields.");
+      } else if (surface === "coding") {
+        extras.push("Constraints: Inspect relevant files first; preserve conventions; no unrequested refactors/deps.\nOutput: Root cause (max 2 lines), changed files, modified code/diff only, and actual test results.");
+      }
+
+      const scaffold = extras.length > 0 ? `${cleaned}\n\n${extras.join("\n")}` : cleaned;
+      lintedOutEl.textContent = `/superpower\n${scaffold}`;
+    }
+
+    inputEl.addEventListener("input", analyzePrompt);
+    surfaceEl.addEventListener("change", analyzePrompt);
+
+    loadSampleBtn.addEventListener("click", () => {
+      inputEl.value = "سلام، تو یک برنامه‌نویس حرفه‌ای با ۲۰ سال سابقه هستی. لطفاً قدم به قدم فکر کن و باگ لاگین پروژه من رو پیدا کن و کد کامل همه فایل‌ها رو برام بفرست و کامل توضیح بده.";
+      surfaceEl.value = "coding";
+      analyzePrompt();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      inputEl.value = "";
+      analyzePrompt();
+    });
+
+    copyLintedBtn.addEventListener("click", () => {
+      copyText(copyLintedBtn, lintedOutEl.textContent, "کپی نسخه فشرده");
+    });
+
+    analyzePrompt();
+  </script>
 </body>
 </html>

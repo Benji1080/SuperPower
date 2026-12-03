@@ -1,18 +1,21 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "prompt-master",
-  "version": "2.0.0",
-  "description": "Builds concise, tool-aware, verifiable prompts for AI models, creative tools, coding agents, research and workflows.",
+  "name": "superpower",
+  "version": "2.1.0",
+  "description": "Invoked via /superpower to build, upgrade, compress, and split concise, tool-aware prompts for ChatGPT, APIs, coding agents, and creative workflows while minimizing token usage.",
   "author": {
-    "name": "Nidhin Joseph Nelson (original skill); ChatGPT adaptation and maintenance"
+    "name": "Nidhin Joseph Nelson (original prompt-master skill); SuperPower maintainers"
   },
   "repository": "https://github.com/Benji1080/SuperPower",
   "license": "MIT",
   "keywords": [
+    "superpower",
     "prompt engineering",
-    "prompts",
+    "prompt optimization",
+    "token optimization",
+    "prompt compression",
     "ChatGPT",
-    "AI tools",
+    "Persian prompts",
     "coding agents",
     "image generation",
     "video generation"
@@ -20,15 +23,15 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Prompt Master",
-        "shortDescription": "Practical prompts tailored to the target AI tool",
-        "longDescription": "Turns a rough request into a concise, production-ready prompt for chat models, coding agents, image and video tools, research systems and workflows. Can also diagnose, simplify, adapt or split existing prompts.",
-        "developerName": "Nidhin Joseph Nelson (original); adapted and maintained by repository contributors",
+        "displayName": "SuperPower",
+        "shortDescription": "Type /superpower for high-clarity, low-token prompts tailored to any AI tool",
+        "longDescription": "Turns any rough request or bloated prompt into a concise, token-efficient, production-ready prompt for ChatGPT, APIs, coding agents, image/video tools, research systems, and chained workflows while capping unnecessary input and output tokens.",
+        "developerName": "Nidhin Joseph Nelson (original skill); adapted and maintained by repository contributors",
         "category": "Productivity",
         "defaultPrompt": [
-          "Create a concise prompt for my target AI tool from this idea: [describe the goal].",
-          "Improve this prompt while preserving its intent: [paste prompt].",
-          "Adapt this coding-agent task to my repository and tools: [describe task]."
+          "/superpower Create a token-efficient, high-clarity prompt for my target AI tool from this idea: [describe the goal].",
+          "/superpower Upgrade and compress this prompt to cut wasted tokens while preserving intent: [paste prompt].",
+          "/superpower Adapt this coding-agent task to my repository with delta-only output: [describe task]."
         ]
       }
     }
