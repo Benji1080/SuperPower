@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-master",
+  "version": "1.8.2",
+  "description": "Writes accurate, tool-specific prompts for any AI tool, with zero wasted tokens.",
+  "author": {
+    "name": "Nidhin Joseph Nelson (original skill); ChatGPT adaptation"
+  },
+  "repository": "https://github.com/nidhinjs/prompt-master",
+  "license": "MIT",
+  "keywords": [
+    "prompt engineering",
+    "prompts",
+    "ChatGPT",
+    "Codex",
+    "Midjourney",
+    "Cursor"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Prompt Master",
+        "shortDescription": "Tool-specific prompts that work on the first try",
+        "longDescription": "Turns a rough idea into one production-ready prompt for the AI tool you name: ChatGPT, Codex, Claude, Gemini, Cursor, Midjourney, video and voice AI, and more. It can also fix, adapt, or split an existing prompt.",
+        "developerName": "Nidhin Joseph Nelson (original); adapted for ChatGPT",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use Prompt Master to write a Midjourney prompt for a samurai in the rain at night.",
+          "Use Prompt Master to fix this prompt for ChatGPT: [paste prompt]",
+          "Use Prompt Master to write a Codex prompt that refactors my auth module."
+        ]
+      }
+    }
+  }
+}
