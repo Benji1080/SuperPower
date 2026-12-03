@@ -55,7 +55,7 @@
 <h2 dir="rtl">اصول کلیدی</h2>
 
 <ul dir="rtl">
-<li dir="rtl"><strong>بیشترین کیفیت با کمترین توکن:</strong> حذف حشو، قیدهای تکراری و مهار پرگویی خروجی مدل با روش‌هایی مانند <code dir="ltr">no preamble</code>، <code dir="ltr">delta-only</code> و <code dir="ltr">length cap</code>.</li>
+<li dir="rtl"><strong>بیشترین کیفیت با کمترین توکن:</strong> حذف مطالب غیرضروری، قیدهای تکراری و مهار پرگویی خروجی مدل با روش‌هایی مانند <code dir="ltr">no preamble</code>، <code dir="ltr">delta-only</code> و <code dir="ltr">length cap</code>.</li>
 <li dir="rtl"><strong>سؤال حداقلی:</strong> فقط وقتی سؤال می‌پرسد که اطلاعات مفقود نتیجه را واقعاً تغییر دهد.</li>
 <li dir="rtl"><strong>پرهیز از حدس‌زدن:</strong> نام مدل، قابلیت، پارامتر یا شناسه <bdi dir="ltr">API</bdi> حدس زده نمی‌شود.</li>
 <li dir="rtl"><strong>تقسیم هوشمند کارهای سنگین:</strong> برای وظایف چندمرحله‌ای به‌جای یک پرامپت شلوغ، از <bdi dir="ltr">Prompt Chaining</bdi> استفاده می‌شود.</li>
